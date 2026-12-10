@@ -192,6 +192,9 @@ STORAGES = {
         'BACKEND': 'django.core.files.storage.FileSystemStorage',
         'OPTIONS': {
             'location': config('BACKUP_STORAGE_PATH', default='/var/backups/tenndalux_project'),
+            # Only the app user reads dumps, via the backup units and tasks.
+            'file_permissions_mode': 0o600,
+            'directory_permissions_mode': 0o700,
         },
     },
 }
