@@ -1,6 +1,6 @@
 {
-  "effortLevel": "high",
-  "model": "sonnet",
+  "effortLevel": "xhigh",
+  "model": "claude-opus-5-5",
   "hooks": {
     "SessionStart": [
       {
@@ -8,7 +8,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "timeout 20 bash /home/ryzepeck/webapps/ops/vps/scripts/maintenance/session-start-git-status.sh 2>&1 || true"
+            "command": "timeout 20 bash /home/ryzepeck/webapps/vps-ops-toolkit/scripts/maintenance/session-start-git-status.sh 2>&1 || true"
           }
         ]
       }
@@ -19,7 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "timeout 10 bash /home/ryzepeck/webapps/ops/vps/scripts/maintenance/stop-check-user-flows.sh 2>&1 || true"
+            "command": "timeout 10 bash /home/ryzepeck/webapps/vps-ops-toolkit/scripts/maintenance/stop-check-user-flows.sh 2>&1 || true"
           }
         ]
       }

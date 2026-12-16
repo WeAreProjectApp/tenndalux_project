@@ -283,8 +283,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Tenndalux — Claude Compatibility Guide
 
-## Status: ACTIVE (staging)
-Tenndalux is **active** — reactivated 2026-05-07 after a payment suspension (suspended 2026-03-17; payment resolved 2026-04-22). It runs as `tenndalux_project_staging` on `vps-projectapp-staging` (srv571894), serving https://tenndalux.projectapp.co. Deploys, migrations, and service restarts are **operator-run only** (via the `$deploy-and-check` flow) — never run them autonomously.
+## Status: ACTIVE (production)
+Tenndalux is **active** in production on `vps-projectapp-prod` at https://tenndalux.com and https://www.tenndalux.com. Service was suspended for non-payment on 2026-03-17. Payment was resolved on 2026-04-22, and service resumed on 2026-05-07. On 2026-08-27, the project moved to production under the new name `tenndalux_project` and switched from the review subdomain to its public domain. Deploys, migrations, and service restarts are **operator-run only** (via the `$deploy-and-check` flow) — never run them autonomously.
 
 ## Source Of Truth
 - The canonical repo guidance is maintained in the Codex-native surfaces: `AGENTS.md`, `backend/AGENTS.md`, `frontend/AGENTS.md`, `.agents/skills/*`, `.codex/config.toml`.
@@ -294,9 +294,9 @@ Tenndalux is **active** — reactivated 2026-05-07 after a payment suspension (s
 ## Project Overview
 - **What it is**: Tenndalux — a landing site + portfolio CMS for an interior design / decoration brand. Features a portfolio gallery (projects organized by category, style, space), services catalog, blog, lead capture form, and a small admin dashboard.
 - **Stack**: Django 6.1 + DRF (backend) / **Next.js 16.1.6 + React 19.2 + TypeScript 5** (frontend, App Router with **static export**) / MySQL 8 / Redis / Huey / SMTP email.
-- **Single Django app**: `core_app`. **Django module name is `core_project`** (not `tenndalux_project`!). Settings module: `core_project.settings_prod`.
-- **Deploy path (staging)**: `/home/ryzepeck/webapps/tenndalux_project_staging/` on `vps-projectapp-staging` (srv571894).
-- **Domain**: `tenndalux.projectapp.co`.
+- **Single Django app**: `core_app`. **Django module name is `core_project`** (not `tenndalux_project`!). The settings module `core_project.settings` imports `settings_prod` when `DJANGO_ENV=production` and `settings_dev` otherwise.
+- **Deploy path (production)**: `/home/ryzepeck/webapps/tenndalux_project/` on `vps-projectapp-prod`.
+- **Domain**: `tenndalux.com` and `www.tenndalux.com`.
 - **Services**: `tenndalux_project.service` (gunicorn), `tenndalux-huey.service` (huey). Socket: `/run/tenndalux_project.sock`.
 - The frontend uses Next.js **static export** (`output: 'export'`) — `next build` emits SSG to `frontend/out/`. HTML pages are deployed to `backend/templates/frontend/` (served by `frontend_views.py`); static JS/CSS assets (`_next/`) go to `backend/static/`.
 
@@ -364,14 +364,14 @@ Tenndalux is **active** — reactivated 2026-05-07 after a payment suspension (s
 - **Project config**: `.codex/config.toml`
 
 - **Name**: Tenndalux
-- **Domain**: `tenndalux.projectapp.co` / `www.tenndalux.projectapp.co`
+- **Domain**: `tenndalux.com` / `www.tenndalux.com`
 - **Stack**: Django 6.0+ + DRF (backend) / Next.js 16 + React 19 static export (frontend) / MySQL 8 / Redis / Huey
-- **Server path**: `/home/ryzepeck/webapps/tenndalux_project_staging` (on `vps-projectapp-staging`, srv571894)
+- **Server path**: `/home/ryzepeck/webapps/tenndalux_project/` on `vps-projectapp-prod`
 - **Services**: `tenndalux_project.service` (Gunicorn), `tenndalux-huey.service` (Huey). Socket: `/run/tenndalux_project.sock`
-- **Settings module**: `DJANGO_SETTINGS_MODULE=core_project.settings_prod`
+- **Settings module**: `DJANGO_SETTINGS_MODULE=core_project.settings` with `DJANGO_ENV=production`
 - **Nginx**: `/etc/nginx/sites-available/tenndalux_project`
-- **Static**: `/home/ryzepeck/webapps/tenndalux_project_staging/backend/staticfiles/`
-- **Media**: `/home/ryzepeck/webapps/tenndalux_project_staging/backend/media/`
+- **Static**: `/home/ryzepeck/webapps/tenndalux_project/backend/staticfiles/`
+- **Media**: `/home/ryzepeck/webapps/tenndalux_project/backend/media/`
 - **Resource limits**: MemoryMax=250M, CPUQuota=40%, OOMScoreAdjust=300
 
 ---
@@ -431,7 +431,7 @@ fetch('https://api.stripe.com/v1/charges', {
 
 - `.env` files MUST be in `.gitignore`. Always verify before committing
 - Use `.env.example` with placeholder values for documentation
-- Separate env files per environment: `.env.local`, `.env.staging`, `.env.production`
+- Separate env files per environment: `.env.local`, `.env.production`
 - Server secrets (API keys, DB passwords) NEVER go in client-side env vars
 - In Next.js: only `NEXT_PUBLIC_*` vars are exposed to the browser
 - In Nuxt: only `runtimeConfig.public.*` is exposed to the browser
@@ -623,9 +623,9 @@ def validate_upload(file):
 
 ---
 
-## Status: ACTIVE (staging)
+## Status: ACTIVE (production)
 
-Tenndalux is **active** — reactivated 2026-05-07 after a payment suspension (suspended 2026-03-17; payment resolved 2026-04-22). The systemd services (`tenndalux_project.service` for gunicorn, `tenndalux-huey.service` for huey) run as `tenndalux_project_staging` on `vps-projectapp-staging` (srv571894) at `/home/ryzepeck/webapps/tenndalux_project_staging/`, serving https://tenndalux.projectapp.co.
+Tenndalux is **active** in production on `vps-projectapp-prod` at https://tenndalux.com and https://www.tenndalux.com. The systemd services (`tenndalux_project.service` for gunicorn, `tenndalux-huey.service` for huey) run from `/home/ryzepeck/webapps/tenndalux_project/`. Service was suspended for non-payment on 2026-03-17. Payment was resolved on 2026-04-22, and service resumed on 2026-05-07. On 2026-08-27, the project moved to production under the new name `tenndalux_project` and switched from the review subdomain to its public domain.
 
 Deploys, migrations, and service restarts are **operator-run only** (via the `/deploy-and-check` flow) — never run them autonomously.
 
@@ -673,10 +673,10 @@ flowchart TD
     Frontend --> FComponents[components/]
     Frontend --> FOut[out/ — HTML → backend/templates/frontend/ | assets → backend/static/]
 
-    AgentSkills --> SkillSet[plan, implement, debug, deploy-and-check, deploy-staging, git-commit, etc.]
+    AgentSkills --> SkillSet[plan, implement, debug, deploy-and-check, git-commit, etc.]
 ```
 
-**Important note on naming**: like `kore_project`, the **Django project module is `core_project`** (not `tenndalux_project`!) and the **Django app is `core_app`** (not `tenndalux_app`!). The directory `tenndalux_project_staging/` is just the repo location. Settings module is `core_project.settings_prod`. Do not rename these to `tenndalux_*` — keep the `core_*` naming.
+**Important note on naming**: like `kore_project`, the **Django project module is `core_project`** (not `tenndalux_project`!) and the **Django app is `core_app`** (not `tenndalux_app`!). The directory `tenndalux_project/` is just the repo location. Django uses `core_project.settings` with `DJANGO_ENV=production`. Do not rename these to `tenndalux_*` — keep the `core_*` naming.
 
 The systemd unit names are **`tenndalux_project.service`** (gunicorn) and **`tenndalux-huey.service`** (huey).
 
@@ -711,7 +711,7 @@ Full reference: `docs/TESTING_QUALITY_STANDARDS.md`
 
 ### What Tenndalux is
 
-A landing site + portfolio CMS for an interior design / decoration brand at `tenndalux.projectapp.co`. Features: portfolio gallery (projects organized by category, style, and space), services catalog, blog, lead capture form, and a small admin dashboard for content management.
+A landing site + portfolio CMS for an interior design / decoration brand at `tenndalux.com`. Features: portfolio gallery (projects organized by category, style, and space), services catalog, blog, lead capture form, and a small admin dashboard for content management.
 
 ### Architecture Patterns
 
@@ -806,7 +806,7 @@ cd backend && source venv/bin/activate
 cd frontend && npm install && npm run dev   # Next.js dev, default :3000
 ```
 
-### Deployment (staging — operator-run via `/deploy-and-check`)
+### Deployment (production — operator-run via `/deploy-and-check`)
 
 Deploys are **operator-run only**, via the `/deploy-and-check` skill from the project directory — never run this sequence autonomously. The deploy sequence is:
 1. `git pull origin master`
@@ -814,7 +814,7 @@ Deploys are **operator-run only**, via the `/deploy-and-check` skill from the pr
 3. Frontend: `cd frontend && npm ci && bash build_to_django.sh` (builds the Next.js static export and copies HTML → `backend/templates/frontend/`, assets → `backend/static/_next`)
 4. Backend: `python manage.py collectstatic --noinput`
 5. Restart: `sudo systemctl restart tenndalux_project && sudo systemctl restart tenndalux-huey`
-6. Verify: `bash ~/webapps/vps-ops-toolkit/scripts/deployment/post-deploy-check.sh tenndalux_project_staging`
+6. Verify: `bash ~/webapps/vps-ops-toolkit/scripts/deployment/post-deploy-check.sh tenndalux_project`
 
 ### Testing Insights
 
