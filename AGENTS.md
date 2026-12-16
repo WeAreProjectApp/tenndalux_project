@@ -431,7 +431,7 @@ fetch('https://api.stripe.com/v1/charges', {
 
 - `.env` files MUST be in `.gitignore`. Always verify before committing
 - Use `.env.example` with placeholder values for documentation
-- Separate env files per environment: `.env.local`, `.env.staging`, `.env.production`
+- Separate env files per environment: `.env.local`, `.env.production`
 - Server secrets (API keys, DB passwords) NEVER go in client-side env vars
 - In Next.js: only `NEXT_PUBLIC_*` vars are exposed to the browser
 - In Nuxt: only `runtimeConfig.public.*` is exposed to the browser
@@ -673,7 +673,7 @@ flowchart TD
     Frontend --> FComponents[components/]
     Frontend --> FOut[out/ — HTML → backend/templates/frontend/ | assets → backend/static/]
 
-    AgentSkills --> SkillSet[plan, implement, debug, deploy-and-check, deploy-staging, git-commit, etc.]
+    AgentSkills --> SkillSet[plan, implement, debug, deploy-and-check, git-commit, etc.]
 ```
 
 **Important note on naming**: like `kore_project`, the **Django project module is `core_project`** (not `tenndalux_project`!) and the **Django app is `core_app`** (not `tenndalux_app`!). The directory `tenndalux_project/` is just the repo location. Django uses `core_project.settings` with `DJANGO_ENV=production`. Do not rename these to `tenndalux_*` — keep the `core_*` naming.
