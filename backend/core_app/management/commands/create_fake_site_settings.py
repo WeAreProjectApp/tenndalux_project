@@ -4,12 +4,12 @@ Usage:
     python manage.py create_fake_site_settings
 """
 
-from django.core.management.base import BaseCommand
 
+from core_app.management.commands._guards import FakeDataCommand
 from core_app.models import SiteSettings
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Populate site settings singleton'
 
     def handle(self, *args, **options):

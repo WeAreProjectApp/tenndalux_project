@@ -4,12 +4,12 @@ Usage:
     python manage.py create_fake_process_steps
 """
 
-from django.core.management.base import BaseCommand
 
+from core_app.management.commands._guards import FakeDataCommand
 from core_app.models import ProcessStep
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create default process steps'
 
     def handle(self, *args, **options):
