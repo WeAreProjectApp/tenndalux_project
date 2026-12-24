@@ -4,13 +4,13 @@ Usage:
     python manage.py create_fake_leads --num 30
 """
 
-from django.core.management.base import BaseCommand
 from faker import Faker
 
+from core_app.management.commands._guards import FakeDataCommand
 from core_app.models import Category, Space, LeadStatus, Lead
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create fake leads'
 
     def __init__(self):
