@@ -4,13 +4,13 @@ Usage:
     python manage.py create_fake_posts --num 15
 """
 
-from django.core.management.base import BaseCommand
 from faker import Faker
 
+from core_app.management.commands._guards import FakeDataCommand
 from core_app.models import User, Tag, Post
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create fake blog posts'
 
     def __init__(self):

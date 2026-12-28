@@ -134,6 +134,8 @@ See full guide at: `/backend/django_attachments/README.md`
 
 The backend implements a **modular system** of commands to generate and delete test data.
 
+> **Development only.** These commands run where `DJANGO_ENV` is declared as `development` or `test`. If it is missing or says anything else, they refuse before touching the database and explain why. A published site, staging included, is seeded again only on purpose, by adding `--allow-production`.
+
 ### Architecture: One Command per Model
 
 Each model has its **own independent command**:

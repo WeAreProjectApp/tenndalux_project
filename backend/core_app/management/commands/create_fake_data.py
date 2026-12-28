@@ -28,10 +28,11 @@ Example:
     python manage.py create_fake_data --skip-users
 """
 from django.core.management import call_command
-from django.core.management.base import BaseCommand
+
+from core_app.management.commands._guards import FakeDataCommand
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create fake data for all entities in the correct order'
     
     def add_arguments(self, parser):
@@ -96,6 +97,8 @@ class Command(BaseCommand):
 
         # Track created entities
         created_entities = []
+        # Each step refuses on its own, so the permission travels with every call.
+        shared = {'stdout': self.stdout, 'allow_production': options['allow_production']}
         
         # =========================================================================
         # PHASE 1: Independent Entities (no dependencies)
@@ -112,7 +115,7 @@ class Command(BaseCommand):
                     'create_fake_users',
                     num=options['users'],
                     password=options['password'],
-                    stdout=self.stdout
+                    **shared,
                 )
                 created_entities.append(f"✅ {options['users']} users")
             except Exception as e:
@@ -124,7 +127,7 @@ class Command(BaseCommand):
         if not options['skip_categories']:
             self.stdout.write('📁 Creating categories...')
             try:
-                call_command('create_fake_categories', num=options['categories'], stdout=self.stdout)
+                call_command('create_fake_categories', num=options['categories'], **shared)
                 created_entities.append(f"✅ {options['categories']} categories")
             except Exception as e:
                 self.stdout.write(self.style.ERROR(f'   ❌ Error creating categories: {e}'))
@@ -134,7 +137,7 @@ class Command(BaseCommand):
         if not options['skip_styles']:
             self.stdout.write('� Creating styles...')
             try:
-                call_command('create_fake_styles', num=options['styles'], stdout=self.stdout)
+                call_command('create_fake_styles', num=options['styles'], **shared)
                 created_entities.append(f"✅ {options['styles']} styles")
             except Exception as e:
                 self.stdout.write(self.style.ERROR(f'   ❌ Error creating styles: {e}'))
@@ -144,7 +147,7 @@ class Command(BaseCommand):
         if not options['skip_spaces']:
             self.stdout.write('🏠 Creating spaces...')
             try:
-                call_command('create_fake_spaces', num=options['spaces'], stdout=self.stdout)
+                call_command('create_fake_spaces', num=options['spaces'], **shared)
                 created_entities.append(f"✅ {options['spaces']} spaces")
             except Exception as e:
                 self.stdout.write(self.style.ERROR(f'   ❌ Error creating spaces: {e}'))
@@ -155,7 +158,7 @@ class Command(BaseCommand):
         if not options['skip_tags']:
             self.stdout.write('🏷️  Creating tags...')
             try:
-                call_command('create_fake_tags', num=options['tags'], stdout=self.stdout)
+                call_command('create_fake_tags', num=options['tags'], **shared)
                 created_entities.append(f"✅ {options['tags']} tags")
             except Exception as e:
                 self.stdout.write(self.style.ERROR(f'   ❌ Error creating tags: {e}'))
@@ -166,7 +169,7 @@ class Command(BaseCommand):
         if not options['skip_services']:
             self.stdout.write('🧰 Creating services...')
             try:
-                call_command('create_fake_services', num=options['services'], stdout=self.stdout)
+                call_command('create_fake_services', num=options['services'], **shared)
                 created_entities.append(f"✅ {options['services']} services")
             except Exception as e:
                 self.stdout.write(self.style.ERROR(f'   ❌ Error creating services: {e}'))
@@ -177,7 +180,7 @@ class Command(BaseCommand):
         if not options['skip_process_steps']:
             self.stdout.write('🧭 Creating process steps...')
             try:
-                call_command('create_fake_process_steps', stdout=self.stdout)
+                call_command('create_fake_process_steps', **shared)
                 created_entities.append('✅ process steps')
             except Exception as e:
                 self.stdout.write(self.style.ERROR(f'   ❌ Error creating process steps: {e}'))
@@ -188,7 +191,7 @@ class Command(BaseCommand):
         if not options['skip_lead_statuses']:
             self.stdout.write('📌 Creating lead statuses...')
             try:
-                call_command('create_fake_lead_statuses', stdout=self.stdout)
+                call_command('create_fake_lead_statuses', **shared)
                 created_entities.append('✅ lead statuses')
             except Exception as e:
                 self.stdout.write(self.style.ERROR(f'   ❌ Error creating lead statuses: {e}'))
@@ -208,7 +211,7 @@ class Command(BaseCommand):
         if not options['skip_projects']:
             self.stdout.write('📸 Creating projects...')
             try:
-                call_command('create_fake_projects', num=options['projects'], stdout=self.stdout)
+                call_command('create_fake_projects', num=options['projects'], **shared)
                 created_entities.append(f"✅ {options['projects']} projects")
             except Exception as e:
                 self.stdout.write(self.style.ERROR(f'   ❌ Error creating projects: {e}'))
@@ -219,7 +222,7 @@ class Command(BaseCommand):
         if not options['skip_posts']:
             self.stdout.write('� Creating posts...')
             try:
-                call_command('create_fake_posts', num=options['posts'], stdout=self.stdout)
+                call_command('create_fake_posts', num=options['posts'], **shared)
                 created_entities.append(f"✅ {options['posts']} posts")
             except Exception as e:
                 self.stdout.write(self.style.ERROR(f'   ❌ Error creating posts: {e}'))
@@ -230,7 +233,7 @@ class Command(BaseCommand):
         if not options['skip_leads']:
             self.stdout.write('📨 Creating leads...')
             try:
-                call_command('create_fake_leads', num=options['leads'], stdout=self.stdout)
+                call_command('create_fake_leads', num=options['leads'], **shared)
                 created_entities.append(f"✅ {options['leads']} leads")
             except Exception as e:
                 self.stdout.write(self.style.ERROR(f'   ❌ Error creating leads: {e}'))
@@ -241,9 +244,9 @@ class Command(BaseCommand):
         if not options['skip_site']:
             self.stdout.write('🧩 Populating site singletons...')
             try:
-                call_command('create_fake_site_settings', stdout=self.stdout)
-                call_command('create_fake_home_page', stdout=self.stdout)
-                call_command('create_fake_about_page', stdout=self.stdout)
+                call_command('create_fake_site_settings', **shared)
+                call_command('create_fake_home_page', **shared)
+                call_command('create_fake_about_page', **shared)
                 created_entities.append('✅ site singletons')
             except Exception as e:
                 self.stdout.write(self.style.ERROR(f'   ❌ Error populating site singletons: {e}'))

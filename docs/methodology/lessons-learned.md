@@ -125,6 +125,7 @@ For seeding development data:
 python manage.py create_fake_data --users 10
 python manage.py delete_fake_data --confirm
 ```
+They run only where `DJANGO_ENV` is declared as `development` or `test`; `--allow-production` is only for acting on a published site on purpose. A new command inherits from `FakeDataCommand` (`commands/_guards.py`): `test_fake_data_guard.py` walks the folder and fails if it does not.
 
 ### Test Discipline
 - Run only the changed test file, never the full suite

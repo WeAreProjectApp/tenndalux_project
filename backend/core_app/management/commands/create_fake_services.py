@@ -4,13 +4,13 @@ Usage:
     python manage.py create_fake_services --num 8
 """
 
-from django.core.management.base import BaseCommand
 from faker import Faker
 
+from core_app.management.commands._guards import FakeDataCommand
 from core_app.models import Service
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create fake services'
 
     def __init__(self):

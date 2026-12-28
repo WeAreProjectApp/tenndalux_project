@@ -4,12 +4,12 @@ Usage:
     python manage.py create_fake_home_page
 """
 
-from django.core.management.base import BaseCommand
 
+from core_app.management.commands._guards import FakeDataCommand
 from core_app.models import HomePage, Project
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Populate home page singleton'
 
     def handle(self, *args, **options):

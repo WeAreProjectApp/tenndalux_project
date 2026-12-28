@@ -25,7 +25,7 @@ Deletion Order (Reverse of Creation):
     2. Entities with single dependency (e.g., Products, Orders)
     3. Independent entities (e.g., Categories, Users - protected)
 """
-from django.core.management.base import BaseCommand
+from core_app.management.commands._guards import FakeDataCommand
 from core_app.models import (
     User,
     Category,
@@ -44,7 +44,7 @@ from core_app.models import (
 )
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Delete all fake data (requires --confirm flag)'
     
     # Emails that should NEVER be deleted

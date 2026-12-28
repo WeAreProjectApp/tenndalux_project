@@ -31,6 +31,8 @@ El comando `create_fake_data.py` **orquesta** todos los comandos individuales:
 
 ## 📦 Uso Básico
 
+> **Sólo en desarrollo.** Estos comandos corren si `DJANGO_ENV` está declarado como `development` o `test`. Si falta o dice otra cosa, se niegan antes de tocar la base y explican por qué. Un sitio publicado, staging incluido, se vuelve a sembrar sólo a propósito, agregando `--allow-production`.
+
 ### Crear Todos los Datos Fake
 
 ```bash
@@ -103,14 +105,14 @@ Usage:
 """
 import random
 from decimal import Decimal
-from django.core.management.base import BaseCommand
+from core_app.management.commands._guards import FakeDataCommand
 from faker import Faker
 
 from core_app.models import Product
 # from core_app.models import Category  # If has dependencies
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create fake products with realistic data'
     
     def __init__(self):
@@ -224,7 +226,7 @@ def handle(self, *args, **options):
             call_command(
                 'create_fake_products',
                 num=options['products'],
-                stdout=self.stdout
+                **shared,  # la salida y el permiso: cada paso se niega por su cuenta
             )
             created_entities.append(f"✅ {options['products']} products")
         except Exception as e:
@@ -331,11 +333,11 @@ No dependencies required.
 Usage:
     python manage.py create_fake_<entities> --num 50
 """
-from django.core.management.base import BaseCommand
+from core_app.management.commands._guards import FakeDataCommand
 from faker import Faker
 from core_app.models import <Entity>
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create fake <entities>'
     
     def __init__(self):
@@ -378,11 +380,11 @@ Dependencies:
 Usage:
     python manage.py create_fake_<entities> --num 50
 """
-from django.core.management.base import BaseCommand
+from core_app.management.commands._guards import FakeDataCommand
 from faker import Faker
 from core_app.models import <Entity>, <Dependency>
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create fake <entities>'
     
     def __init__(self):

@@ -4,12 +4,12 @@ Usage:
     python manage.py create_fake_lead_statuses
 """
 
-from django.core.management.base import BaseCommand
 
+from core_app.management.commands._guards import FakeDataCommand
 from core_app.models import LeadStatus
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create default lead statuses'
 
     def add_arguments(self, parser):
